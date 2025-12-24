@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Christmas Gift QR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color: white;
+    text-align: center;
+    padding: 40px 15px;
+}
+.container{
+    max-width: 420px;
+    margin: auto;
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 20px;
+}
+h1{
+    color: #ffeb3b;
+}
+input{
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 15px;
+    font-size: 16px;
+}
+button{
+    margin-top: 15px;
+    padding: 12px 20px;
+    font-size: 16px;
+    background: #ff4081;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+}
+#qrcode{
+    margin-top: 20px;
+}
+.footer{
+    margin-top: 15px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎄 Christmas Gift QR 🎁</h1>
+    <p>Website link ya love message paste karo 💖</p>
+
+    <input type="text" id="data" placeholder="Paste your website link here">
+
+    <button onclick="generateQR()">Generate QR</button>
+
+    <div id="qrcode"></div>
+
+    <div class="footer">
+        Made with ❤️ for someone special
+    </div>
+</div>
+
+<!-- QR Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+function generateQR(){
+    document.getElementById("qrcode").innerHTML = "";
+    let data = document.getElementById("data").value;
+
+    if(data === ""){
+        alert("Link ya message daalo pehle ❤️");
+        return;
+    }
+
+    new QRCode(document.getElementById("qrcode"), {
+        text: data,
+        width: 200,
+        height: 200,
+        colorDark : "#ffffff",
+        colorLight : "transparent"
+    });
+}
+</script>
+
+</body>
+</html>
